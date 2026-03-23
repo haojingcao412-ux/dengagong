@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>灯阿公的花灯铺 - 忠信花灯非遗传承品牌</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #fef9f0;
+            color: #2c2418;
+            line-height: 1.5;
+        }
+
+        :root {
+            --red-primary: #b83b2d;
+            --red-dark: #8f2c21;
+            --ochre: #a5673f;
+            --cream: #fdf8ed;
+            --dark-ink: #2c2418;
+            --teal-accent: #2f5e6b;
+            --gold: #c9a87b;
+            --gray-light: #f0ebe2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .navbar {
+            background: var(--cream);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(184,59,45,0.15);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .logo {
+            font-size: 5rem;
+            font-weight: 700;
+            letter-spacing: 5px;
+            color: var(--red-primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transform: scale(2);
+        }
+        .logo-icon {
+            background: var(--red-primary);
+            width: 108px;
+            height: 108px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links a {
+            font-weight: 500;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--red-primary);
+        }
+        .cart-icon, .user-icon {
+            font-size: 1.3rem;
+            cursor: pointer;
+            position: relative;
+        }
+        .btn-outline {
+            border: 1px solid var(--red-primary);
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            background: transparent;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .btn-outline:hover {
+            background: var(--red-primary);
+            color: white;
+        }
+
+        .btn-primary {
+            background: var(--red-primary);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: var(--red-dark);
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--ochre);
+            padding: 0.7rem 1.8rem;
+            border-radius: 40px;
+            color: var(--ochre);
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-secondary:hover {
+            background: var(--ochre);
+            color: white;
+        }
+        .card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .img-placeholder {
+            background: #e2dcd0;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9b8e7a;
+            font-size: 0.9rem;
+            background-image: linear-gradient(145deg, #e9e2d4 0%, #ddd3c2 100%);
+        }
+        footer {
+            background: #2c2418;
+            color: #cdc2ae;
+            margin-top: 5rem;
+            padding: 3rem 2rem 2rem;
+        }
+        .footer-content {
+            max-width: 1280px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .cart-sidebar {
+            position: fixed;
+            right: -380px;
+            top: 0;
+            width: 360px;
+            height: 100%;
+            background: white;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: 0.3s;
+            padding: 1.5rem;
+            overflow-y: auto;
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .overlay {
+            position: fixed;
+            top:0;left:0;width:100%;height:100%;
+            background: rgba(0,0,0,0.4);
+            z-index: 999;
+            display: none;
+        }
+        .overlay.active {
+            display: block;
+        }
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.8rem;
+        }
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.8rem;
+            margin: 2rem 0;
+        }
+        .character-card {
+            background: white;
+            border-radius: 28px;
+            text-align: center;
+            padding: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .tab-btn.active {
+            color: var(--red-primary);
+            border-bottom: 2px solid var(--red-primary);
+        }
+        .tab-pane {
+            display: none;
+        }
+        .tab-pane.active {
+            display: block;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 16px;
+            margin-top: 0.3rem;
+            margin-bottom: 1rem;
+        }
+        .address-form {
+            background: var(--gray-light);
+            padding: 1.5rem;
+            border-radius: 24px;
+        }
+        .order-card {
+            background: white;
+            padding: 1rem;
+            border-radius: 16px;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        @media (max-width: 768px) {
+            .nav-container { flex-direction: column; gap: 1rem; }
+            .nav-links { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h3>🛒 我的购物车</h3>
+        <button id="closeCartBtn" style="background:none; border:none; font-size:1.5rem; cursor:pointer;">✕</button>
+    </div>
+    <div id="cartItemsList"></div>
+    <div style="margin-top: 1rem; font-weight: bold;" id="cartTotal">总计: ¥0</div>
+    <button class="btn-primary" style="width:100%; margin-top:1rem;" id="checkoutBtn">去结算</button>
+</div>
+
+<div class="navbar">
+    <div class="nav-container">
+<div class="logo" onclick="navigateTo('home')" style="display:flex; align-items:center; gap:8px;">
+    <img src="logo.png" alt="灯阿公" style="height:40px; width:auto;">
+    <span style="font-weight:600; font-size:1.2rem;">灯阿公</span>
+</div>
+        <div class="nav-links">
+            <a onclick="navigateTo('home')" data-page="home" class="active">首页</a>
+            <a onclick="navigateTo('story')" data-page="story">品牌故事</a>
+            <a onclick="navigateTo('shop')" data-page="shop">文创商城</a>
+            <a onclick="navigateTo('partners')" data-page="partners">合作业务</a>
+            <a onclick="navigateTo('user')" data-page="user">个人中心</a>
+            <span class="cart-icon" id="openCartBtn">🛒 <span id="cartCountBadge" style="font-size:12px;">0</span></span>
+            <a onclick="navigateTo('login')" id="loginNavBtn" class="btn-outline">登录/注册</a>
+            <span id="userNameDisplay" style="display:none; font-weight:500;"></span>
+        </div>
+    </div>
+</div>
+
+<main id="appContent"></main>
+
+<footer>
+    <div class="footer-content">
+        <div>© 2025 灯阿公花灯铺 | 非遗传承 · 匠心守护<br>ICP备案号：粤ICP备2025123456号</div>
+        <div>客服微信：dengagong  |  公众号：灯阿公的花灯铺</div>
+    </div>
+</footer>
+
+<script>
+    // 产品数据
+    let products = [
+        { id: 1, name: "五匠盲盒·竹师款", price: 89, category: "blindbox", img: "white", desc: "竹师手办+竹刀迷你工具+知识卡片", role: "竹师" },
+        { id: 2, name: "五匠盲盒·纸娘款", price: 89, category: "blindbox", img: "white", desc: "纸娘手办+刻刀模型+剪纸纹样", role: "纸娘" },
+        { id: 3, name: "五匠盲盒·彩郎款", price: 89, category: "blindbox", img: "white", desc: "彩郎手办+画笔+颜料盘", role: "彩郎" },
+        { id: 4, name: "五匠盲盒·糊伯款", price: 89, category: "blindbox", img: "white", desc: "糊伯手办+浆糊刷+裱糊工具", role: "糊伯" },
+        { id: 5, name: "五匠盲盒·灯阿公款", price: 89, category: "blindbox", img: "white", desc: "灯阿公手办+老花镜+竹篾", role: "灯阿公" },
+        { id: 6, name: "忠信花灯·传统走马灯", price: 368, category: "lantern", img: "white", desc: "手工竹架，剪纸纹样，可点亮", role: null },
+        { id: 7, name: "花灯香薰·桂花沉香", price: 128, category: "incense", img: "white", desc: "花灯造型香挂，留香持久", role: null },
+        { id: 8, name: "花灯香片·茉莉白茶", price: 48, category: "incense", img: "white", desc: "车载/衣柜香片，纹样镂空", role: null },
+        { id: 9, name: "迷你拼插花灯玩具", price: 59, category: "toy", img: "white", desc: "DIY材料包，亲子互动", role: null },
+        { id: 10, name: "集齐五匠·典藏礼盒", price: 429, category: "blindbox", img: "white", desc: "全套五个角色+限定花灯卡片", role: "全阵容" }
+    ];
+    
+    let cart = [];
+    let currentUser = null;
+    let orders = [];
+
+    // DOM 元素
+    const app = document.getElementById('appContent');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const overlay = document.getElementById('cartOverlay');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const cartCountBadge = document.getElementById('cartCountBadge');
+    const loginNavBtn = document.getElementById('loginNavBtn');
+    const userNameDisplay = document.getElementById('userNameDisplay');
+
+    // 购物车函数
+    function updateCartUI() {
+        const count = cart.reduce((s, i) => s + i.quantity, 0);
+        cartCountBadge.innerText = count;
+        const cartContainer = document.getElementById('cartItemsList');
+        if (cartContainer) {
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<div style="text-align:center; padding:2rem;">购物车空空如也，去挑选一盏花灯吧🏮</div>';
+                document.getElementById('cartTotal').innerText = `总计: ¥0`;
+                return;
+            }
+            let html = '';
+            let total = 0;
+            cart.forEach((item, idx) => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                html += `<div class="cart-item">
+                            <div style="width:60px;height:60px;background:#e2dcd0;display:flex;align-items:center;justify-content:center;border-radius:12px;">🏮</div>
+                            <div style="flex:1"><strong>${item.name}</strong><br>¥${item.price} x ${item.quantity}<br>小计: ¥${subtotal}</div>
+                            <button onclick="removeFromCart(${idx})" style="background:none;border:none;color:#b83b2d;font-size:1.2rem;cursor:pointer;">🗑️</button>
+                        </div>`;
+            });
+            cartContainer.innerHTML = html;
+            document.getElementById('cartTotal').innerText = `总计: ¥${total}`;
+        }
+    }
+
+    window.removeFromCart = function(idx) {
+        cart.splice(idx, 1);
+        updateCartUI();
+        saveCartToLocal();
+    };
+
+    window.addToCart = function(productId) {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        const exist = cart.find(i => i.id === productId);
+        if (exist) {
+            exist.quantity++;
+        } else {
+            cart.push({ id: product.id, name: product.name, price: product.price, quantity: 1 });
+        }
+        updateCartUI();
+        saveCartToLocal();
+        alert(`已将 ${product.name} 加入购物车`);
+    };
+
+    function saveCartToLocal() {
+        localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function loadCart() {
+        const saved = localStorage.getItem('cart');
+        if (saved) cart = JSON.parse(saved);
+        updateCartUI();
+    }
+
+    function updateAuthUI() {
+        if (currentUser) {
+            loginNavBtn.style.display = 'none';
+            userNameDisplay.style.display = 'inline-block';
+            userNameDisplay.innerText = `${currentUser.phone}`;
+        } else {
+            loginNavBtn.style.display = 'inline-block';
+            userNameDisplay.style.display = 'none';
+        }
+    }
+
+    // 页面渲染函数
+    function renderHome() {
+        return `
+            <div class="container">
+                <div style="text-align:center; margin: 3rem 0 2rem;">
+                    <div style="background: linear-gradient(135deg, #f8e5cf, #f3dbc1); border-radius: 60px; padding: 3rem 2rem;">
+                        <h1 style="font-size: 3rem; color: var(--red-primary);">灯阿公的花灯铺</h1>
+                        <p style="font-size: 1.2rem; margin: 1rem 0;">忠信花灯，百年传承 · 一盏花灯，五代匠心</p>
+                        <div style="margin-top: 2rem;">
+                            <button class="btn-primary" onclick="navigateTo('story')">探索非遗故事</button>
+                            <button class="btn-secondary" onclick="navigateTo('shop')" style="margin-left:1rem;">进入商城</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align:center; margin: 3rem 0;">
+                    <p style="font-style:italic; max-width:700px; margin:auto; font-size:1.2rem;">“我们不只是做花灯，更是在守护一门即将失传的手艺”</p>
+                    <div class="img-placeholder" style="height:280px; margin-top:1.5rem;">📸 匠人扎架·特写（非遗传承人工作场景）</div>
+                </div>
+                <h2>🏮 认识花灯背后的手艺人</h2>
+                <div class="character-grid">
+                    ${['灯阿公', '竹师', '纸娘', '彩郎', '糊伯'].map(name => `<div class="character-card"><div class="img-placeholder" style="height:150px; border-radius:50%; width:150px; margin:0 auto;">👤 ${name}</div><h3>${name}</h3><p>忠信花灯传承匠人</p><button class="btn-secondary" onclick="navigateTo('story')">了解更多</button></div>`).join('')}
+                </div>
+                <h2>🌟 热门推荐</h2>
+                <div class="product-grid">
+                    ${products.slice(0, 4).map(p => `<div class="card"><div class="img-placeholder">🏮 ${p.name}</div><div style="padding:1rem;"><h3>${p.name}</h3><p style="color:var(--red-primary); font-weight:bold;">¥${p.price}</p><p style="font-size:0.8rem; color:#666;">${p.desc}</p><button class="btn-primary" style="margin-top:0.5rem;" onclick="addToCart(${p.id})">加入购物车</button></div></div>`).join('')}
+                </div>
+                <div style="margin:2rem 0; text-align:center; background:var(--gray-light); padding:2rem; border-radius:40px;">
+                    <p style="font-size:1.2rem;">🏛️ 合作机构：河源市忠信花灯博物馆 | 河源市文旅局 | 广东省非遗保护中心</p>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderStory() {
+        return `
+            <div class="container">
+                <div class="tab-buttons" id="storyTabs">
+                    <button class="tab-btn active" data-tab="lampStory">灯阿公的故事</button>
+                    <button class="tab-btn" data-tab="ipChars">IP角色图鉴</button>
+                    <button class="tab-btn" data-tab="heritage">忠信花灯非遗</button>
+                </div>
+                <div id="lampStory" class="tab-pane active">
+                    <div class="card" style="padding:2rem;">
+                        <h2>🏮 灯阿公 · 穿越百年的花灯铺</h2>
+                        <p style="margin:1rem 0; line-height:1.8;">午后三点的阳光斜斜地穿过忠信老街，在青石板上投下斑驳的树影。你推开忠信非遗博物馆的木门，指尖触上一盏古老花灯的瞬间——光影扭曲，你成了老街花灯铺的掌柜“灯阿公”。</p>
+                        <p style="margin:1rem 0; line-height:1.8;">铺子里，竹师在挑选竹篾，纸娘在刻着龙凤纹样，彩郎调配着朱砂红，糊伯熬着米浆。你要带着他们，按照百年工序，完成每一盏花灯。</p>
+                        <div class="img-placeholder" style="height:200px; margin:1rem 0;">🏮 忠信老街·花灯铺子插画</div>
+                        <p style="margin:1rem 0;"><strong>传承理念：</strong>这不是一个虚构的故事——灯阿公的原型，是忠信镇三代做花灯的老匠人。</p>
+                        <button class="btn-primary" onclick="alert('游戏即将上线，敬请期待！')">🎮 在游戏中体验做花灯</button>
+                    </div>
+                </div>
+                <div id="ipChars" class="tab-pane">
+                    <h2>五匠图鉴</h2>
+                    <div class="character-grid">
+                        ${[
+                            { name: "灯阿公", role: "掌柜/传承人", craft: "统筹接单·质检把关", desc: "慈祥严谨，掌握全套技艺" },
+                            { name: "竹师", role: "扎架师父", craft: "选竹·扎骨架", desc: "沉稳手巧，对竹性极熟" },
+                            { name: "纸娘", role: "剪纸师父", craft: "刻纸·镂空纹样", desc: "细腻灵动，传统纹样活字典" },
+                            { name: "彩郎", role: "绘画师父", craft: "勾线·填彩", desc: "开朗善谈，配色讲究" },
+                            { name: "糊伯", role: "裱糊师父", craft: "裱糊·装灯试亮", desc: "老练幽默，经验最老道" }
+                        ].map(c => `<div class="character-card"><div class="img-placeholder" style="height:120px; border-radius:50%; width:120px; margin:0 auto;">🎨 ${c.name}</div><h3>${c.name}</h3><p style="color:var(--red-primary);">${c.role}</p><p>${c.craft}</p><p style="font-size:0.8rem;">${c.desc}</p><button class="btn-secondary" style="margin-top:0.5rem;" onclick="addToCart(${products.find(p=>p.name.includes(c.name))?.id || 1})">购买盲盒</button></div>`).join('')}
+                    </div>
+                    <button class="btn-primary" style="margin:1rem 0;" onclick="addToCart(10)">✨ 集齐五匠典藏礼盒 (¥429)</button>
+                </div>
+                <div id="heritage" class="tab-pane">
+                    <h2>🏮 国家级非物质文化遗产 · 忠信花灯</h2>
+                    <p style="margin:1rem 0;">忠信花灯起源于明清时期，是河源市忠信镇特有的传统工艺，寓意“添灯添丁”，承载着客家人的美好祝愿。</p>
+                    <h3>四道核心工序</h3>
+                    <div class="product-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                        <div class="card" style="padding:1rem; text-align:center;"><div class="img-placeholder" style="height:120px;">🎋 扎架</div><p><strong>扎架</strong><br>选竹破篾，扎出骨架</p></div>
+                        <div class="card" style="padding:1rem; text-align:center;"><div class="img-placeholder" style="height:120px;">✂️ 剪纸</div><p><strong>剪纸</strong><br>刻纸镂空，纹样寓意</p></div>
+                        <div class="card" style="padding:1rem; text-align:center;"><div class="img-placeholder" style="height:120px;">🎨 绘画</div><p><strong>绘画</strong><br>勾线填彩，红主金辅</p></div>
+                        <div class="card" style="padding:1rem; text-align:center;"><div class="img-placeholder" style="height:120px;">🖌️ 裱糊</div><p><strong>裱糊</strong><br>贴面装灯，点亮验收</p></div>
+                    </div>
+                    <div class="img-placeholder" style="height:180px; margin:1rem 0;">🎬 非遗传承人采访视频（即将上线）</div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderShop() {
+        return `
+            <div class="container">
+                <h1>🏮 文创商城</h1>
+                <div style="display:flex; gap:1rem; flex-wrap:wrap; margin:1rem 0;" id="filterButtons">
+                    <button class="btn-secondary" data-filter="all">全部</button>
+                    <button class="btn-secondary" data-filter="blindbox">IP盲盒系列</button>
+                    <button class="btn-secondary" data-filter="lantern">花灯灯具</button>
+                    <button class="btn-secondary" data-filter="incense">香薰香挂/香片</button>
+                    <button class="btn-secondary" data-filter="toy">花灯玩具</button>
+                </div>
+                <div id="shopGrid" class="product-grid"></div>
+            </div>
+        `;
+    }
+
+    function renderPartners() {
+        return `
+            <div class="container">
+                <h1>🤝 合作业务</h1>
+                <div class="card" style="padding:1.8rem; margin:1rem 0;">
+                    <h2>🏛️ 河源市忠信花灯博物馆合作</h2>
+                    <p>线下数字体验游戏《灯阿公的花灯铺》触屏终端已落地博物馆展厅，欢迎打卡体验！联名限定盲盒仅限馆内兑换。</p>
+                    <div class="img-placeholder" style="height:150px; margin:1rem 0;">🏛️ 博物馆现场体验区示意</div>
+                    <button class="btn-primary" onclick="alert('博物馆预约链接：河源市忠信花灯博物馆官网')">预约参观</button>
+                </div>
+                <div class="card" style="padding:1.8rem; margin:1rem 0;">
+                    <h2>📍 线下文创店</h2>
+                    <p>📍 忠信镇老街店：广东省河源市连平县忠信镇老街18号<br>⏰ 营业时间：每日 9:00-18:00<br>🎁 到店可体验花灯手作课程，集章兑换限定礼品</p>
+                    <div class="img-placeholder" style="height:120px; margin:1rem 0;">🗺️ 地图导航示意</div>
+                </div>
+                <div class="card" style="padding:1.8rem; margin:1rem 0;">
+                    <h2>🌿 河源文旅合作</h2>
+                    <p>“跟着花灯游河源”非遗主题旅游路线即将上线！联名礼盒、花灯节限定活动敬请期待。</p>
+                    <div class="img-placeholder" style="height:100px; margin:1rem 0;">🎁 文旅联名礼盒示意</div>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderUser() {
+        if (!currentUser) {
+            return `<div class="container" style="text-align:center; padding:4rem;"><h2>请先登录</h2><button class="btn-primary" onclick="navigateTo('login')">去登录</button></div>`;
+        }
+        return `
+            <div class="container">
+                <h1>🧑‍🌾 我的灯铺</h1>
+                <div class="card" style="padding:1.5rem; margin-bottom:2rem;">
+                    <p><strong>📱 手机号：</strong>${currentUser.phone}</p>
+                    <p><strong>🏮 传承积分：</strong>${currentUser.points || 380} 分</p>
+                    <p><strong>📦 累计订单：</strong>${orders.length} 单</p>
+                    <button class="btn-secondary" onclick="alert('兑换码功能：请在游戏中获取兑换码后输入')">🎮 游戏兑换码兑换</button>
+                </div>
+                <h2>📦 我的订单</h2>
+                <div id="orderListUser"></div>
+                <h2>📍 收货地址</h2>
+                <button class="btn-secondary" onclick="alert('地址管理功能开发中，请至线下店自提或联系客服')">管理地址</button>
+            </div>
+        `;
+    }
+
+    function renderLogin() {
+        return `
+            <div class="container" style="max-width:480px; margin:3rem auto;">
+                <div class="card" style="padding:2rem;">
+                    <h2 style="text-align:center;">登录 / 注册</h2>
+                    <input type="text" id="loginPhone" placeholder="手机号" />
+                    <input type="text" id="loginCode" placeholder="验证码" />
+                    <button id="getCodeBtn" class="btn-secondary" style="width:100%; margin-bottom:0.5rem;">获取验证码</button>
+                    <button id="doLoginBtn" class="btn-primary" style="width:100%;">登录 / 注册</button>
+                    <p style="margin-top:1rem; text-align:center; color:#666; font-size:0.8rem;">演示：任意手机号 + 验证码 111111 即可登录</p>
+                </div>
+            </div>
+        `;
+    }
+
+    function renderShopProducts(category) {
+        const filtered = category === 'all' ? products : products.filter(p => p.category === category);
+        const grid = document.getElementById('shopGrid');
+        if (grid) {
+            grid.innerHTML = filtered.map(p => `
+                <div class="card">
+                    <div class="img-placeholder">🏮 ${p.name}</div>
+                    <div style="padding:1rem;">
+                        <h3>${p.name}</h3>
+                        <p style="color:var(--red-primary); font-weight:bold; font-size:1.2rem;">¥${p.price}</p>
+                        <p style="font-size:0.8rem; color:#666;">${p.desc}</p>
+                        <button class="btn-primary" style="margin-top:0.5rem; width:100%;" onclick="addToCart(${p.id})">加入购物车</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+    }
+
+    function renderUserOrders() {
+        const container = document.getElementById('orderListUser');
+        if (container) {
+            if (orders.length === 0) {
+                container.innerHTML = '<div class="card" style="padding:1rem; text-align:center;">暂无订单，去商城逛逛吧~</div>';
+            } else {
+                container.innerHTML = orders.map(o => `
+                    <div class="order-card">
+                        <p><strong>订单号：</strong>${o.id}</p>
+                        <p><strong>总金额：</strong>¥${o.total}</p>
+                        <p><strong>状态：</strong>已完成</p>
+                        <p><strong>商品数量：</strong>${o.items.length}件</p>
+                    </div>
+                `).join('');
+            }
+        }
+    }
+
+    function attachShopEvents() {
+        const filterBtns = document.querySelectorAll('#filterButtons .btn-secondary');
+        filterBtns.forEach(btn => {
+            btn.onclick = () => renderShopProducts(btn.dataset.filter);
+        });
+        renderShopProducts('all');
+    }
+
+    function attachStoryTabs() {
+        const tabs = document.querySelectorAll('#storyTabs .tab-btn');
+        if (tabs.length === 0) return;
+        tabs.forEach(btn => {
+            btn.onclick = () => {
+                const tabId = btn.dataset.tab;
+                document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+                document.getElementById(tabId)?.classList.add('active');
+                tabs.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            };
+        });
+    }
+
+    function attachLoginEvents() {
+        const getCodeBtn = document.getElementById('getCodeBtn');
+        const doLoginBtn = document.getElementById('doLoginBtn');
+        if (getCodeBtn) {
+            getCodeBtn.onclick = () => alert('演示验证码：111111');
+        }
+        if (doLoginBtn) {
+            doLoginBtn.onclick = () => {
+                const phone = document.getElementById('loginPhone')?.value;
+                const code = document.getElementById('loginCode')?.value;
+                if (phone && code === '111111') {
+                    currentUser = { phone: phone, points: 380 };
+                    localStorage.setItem('user', JSON.stringify(currentUser));
+                    updateAuthUI();
+                    navigateTo('user');
+                } else {
+                    alert('登录失败，请使用任意手机号 + 验证码 111111');
+                }
+            };
+        }
+    }
+
+    // 导航函数
+    window.navigateTo = function(pageId) {
+        let html = '';
+        switch (pageId) {
+            case 'home': html = renderHome(); break;
+            case 'story': html = renderStory(); break;
+            case 'shop': html = renderShop(); break;
+            case 'partners': html = renderPartners(); break;
+            case 'user': html = renderUser(); break;
+            case 'login': html = renderLogin(); break;
+            default: html = renderHome();
+        }
+        app.innerHTML = html;
+        
+        // 页面加载后的额外初始化
+        if (pageId === 'shop') {
+            attachShopEvents();
+        }
+        if (pageId === 'story') {
+            attachStoryTabs();
+        }
+        if (pageId === 'user' && currentUser) {
+            renderUserOrders();
+        }
+        if (pageId === 'login') {
+            attachLoginEvents();
+        }
+        
+        // 更新导航栏激活样式
+        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+        const activeLink = document.querySelector(`.nav-links a[onclick="navigateTo('${pageId}')"]`);
+        if (activeLink) activeLink.classList.add('active');
+        
+        window.scrollTo(0, 0);
+    };
+
+    // 购物车事件
+    openCartBtn.onclick = () => { cartSidebar.classList.add('open'); overlay.classList.add('active'); };
+    closeCartBtn.onclick = () => { cartSidebar.classList.remove('open'); overlay.classList.remove('active'); };
+    overlay.onclick = () => { cartSidebar.classList.remove('open'); overlay.classList.remove('active'); };
+    
+    document.getElementById('checkoutBtn').onclick = () => {
+        if (!currentUser) { alert('请先登录'); navigateTo('login'); cartSidebar.classList.remove('open'); overlay.classList.remove('active'); return; }
+        if (cart.length === 0) { alert('购物车为空'); return; }
+        const totalPrice = cart.reduce((s, i) => s + i.price * i.quantity, 0);
+        const newOrder = { id: 'DD' + Date.now(), total: totalPrice, items: [...cart], date: new Date().toLocaleString() };
+        orders.unshift(newOrder);
+        cart = [];
+        updateCartUI();
+        saveCartToLocal();
+        cartSidebar.classList.remove('open');
+        overlay.classList.remove('active');
+        alert(`下单成功！订单号：${newOrder.id}\n总金额：¥${totalPrice}`);
+        if (currentUser) renderUserOrders();
+    };
+
+    // 初始化
+    function init() {
+        loadCart();
+        const savedUser = localStorage.getItem('user');
+        if (savedUser) {
+            currentUser = JSON.parse(savedUser);
+            updateAuthUI();
+        }
+        navigateTo('home');
+    }
+    
+    init();
+</script>
+</body>
+</html>
